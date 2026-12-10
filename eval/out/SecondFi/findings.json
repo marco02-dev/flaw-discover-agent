@@ -1,0 +1,68 @@
+{
+  "target": "https://github.com/TibaneLabs/cardano_secondfi_analysis/tree/master/npm_trantor",
+  "meta": {
+    "stars": 0,
+    "forks": 0,
+    "archived": false,
+    "created": "2026-06-27T10:54:50Z",
+    "pushed": "2026-06-27T11:14:35Z",
+    "default_branch": "master",
+    "tags": 0,
+    "releases": "",
+    "first_commit": "2026-06-27T20:04:45+09:00",
+    "last_commit": "2026-06-27T20:14:26+09:00",
+    "scanned_commit": "701e2a12c738",
+    "scanned_commit_date": "2026-06-27T20:14:26+09:00",
+    "upstream_rev": "701e2a12c73811d399a01f349377e8d90322811d",
+    "repo_age_days": 165,
+    "last_commit_age_days": 165,
+    "scanned_commit_age_days": 165
+  },
+  "extra": {
+    "files": 382,
+    "deps_scanned": 5,
+    "history_commits": 1,
+    "seconds": 4.6
+  },
+  "findings": [
+    {
+      "severity": "critical",
+      "confidence": "high",
+      "category": "nonce_reuse",
+      "rule": "NONCE-PUBLIC-INPUT",
+      "title": "signature nonce 'h' = hash of public data only (no secret key/prefix) in sign()",
+      "file": "src/package/blockchain/crypto/ed25519/curve.ts",
+      "line": 35,
+      "function": "sign",
+      "context": "nonce",
+      "est_entropy_bits": "0 (nonce is computable by anyone: private key recoverable from ONE signature)",
+      "evidence": "const h = sha512(message)",
+      "chain": [
+        "hash inputs: sha512(message)",
+        "nonce is base-multiplied (R) and added into s"
+      ],
+      "origin": "repo",
+      "introduced_commit": "e64ef270bcec",
+      "introduced_date": "2026-06-27",
+      "fixed_upstream": ""
+    },
+    {
+      "severity": "info",
+      "confidence": "medium",
+      "category": "history",
+      "rule": "HIST-RNG-COMMIT",
+      "title": "RNG/nonce-related commit: Initial commit: SecondFi/Yoroi predictable-nonce incident analysis",
+      "file": "",
+      "line": 0,
+      "function": "",
+      "context": "",
+      "est_entropy_bits": "",
+      "evidence": "e64ef270bcec 2026-06-27",
+      "chain": [],
+      "origin": "repo",
+      "introduced_commit": "e64ef270bcec",
+      "introduced_date": "2026-06-27",
+      "fixed_upstream": ""
+    }
+  ]
+}

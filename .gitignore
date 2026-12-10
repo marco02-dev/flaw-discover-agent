@@ -1,0 +1,7 @@
+# clone + npm package cache (large, regenerated on demand)
+.cache/
+# scan outputs
+runs/
+flawdisc-out/
+__pycache__/
+*.pyc

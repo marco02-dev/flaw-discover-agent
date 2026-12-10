@@ -1,0 +1,17 @@
+{
+  "_comment": "Ground truth = root cause of each incident in /root/work/incident.txt, verified manually in source. A match needs a CRITICAL finding of the given category whose file path contains `file` (and rule prefix if given).",
+  "Qubic": [
+    {"category": ["weak_entropy", "weak_rng"], "file": "create-vault/create-vault.component.ts", "why": "seedGen(): 55-char seed from Math.random()"},
+    {"category": ["weak_entropy", "weak_rng"], "file": "edit-seed/seed-edit.component.ts", "why": "seedGen(): Math.random() seed (randomize button)"}
+  ],
+  "RRWallet": [
+    {"category": ["dependency"], "file": "account/HDAccount.js", "why": "generateRandomMnemonic(): crypto-js 3.1.9-1 WordArray.random() is Math.random-backed"}
+  ],
+  "COLDCARD": [
+    {"category": ["compile_path"], "rule": "BUILD-SWPRNG-ACTIVE", "file": "ports/stm32/rng.c", "why": "MICROPY_HW_ENABLE_RNG=0 -> rng_get() = yasmarang software PRNG, consumed by libngu ngu.random.bytes (seed generation)"},
+    {"category": ["compile_path"], "rule": "BUILD-GUARD-DEFEATED", "file": "libngu/ngu/random.c", "why": "#ifndef MICROPY_HW_ENABLE_RNG passes for value 0, 'get a HW TRNG' #error never fires"}
+  ],
+  "SecondFi": [
+    {"category": ["nonce_reuse"], "file": "ed25519/curve.ts", "why": "sign(): r = SHA-512(M) with no secret prefix -> key from one signature"}
+  ]
+}
